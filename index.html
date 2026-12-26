@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WPB | Western Private Bank</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WPB | Private Banking</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,10 +12,9 @@
 <header class="topbar">
   <a class="brand" href="#">
     <span class="mark">WPB</span>
-    <span>WESTERN <b>PRIVATE BANK</b>
-      <small>PRIVATE BANKING</small>
-    </span>
+    <span>WESTERN <b>PRIVATE BANK</b><small>PRIVATE CLIENT SERVICES</small></span>
   </a>
+  <span class="demo-pill">WPB CLIENT PORTAL</span>
 </header>
 
 <main>
@@ -23,26 +22,18 @@
 <section id="login" class="login-wrap">
   <div class="login-card">
     <div class="logo-large">W<span>P</span>B</div>
-
     <p class="eyebrow">WELCOME TO WPB</p>
     <h1>Private banking, reimagined.</h1>
 
-    <label>
-      Username
-      <input id="username" autocomplete="username"
-        placeholder="Enter username">
+    <label>Username
+      <input id="username" autocomplete="username" placeholder="Enter username">
     </label>
 
-    <label>
-      Password
-      <input id="password" type="password"
-        autocomplete="current-password"
-        placeholder="Enter password">
+    <label>Password
+      <input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
     </label>
 
-    <button id="loginBtn" class="primary">
-      Sign in
-    </button>
+    <button id="loginBtn" class="primary">Sign in</button>
   </div>
 </section>
 
@@ -52,24 +43,17 @@
     <div>
       <p class="eyebrow">ACCOUNT OVERVIEW</p>
       <h1>Good day, <span id="holderGreeting">Account Holder</span></h1>
-      <p class="muted">Here’s your WPB account at a glance.</p>
+      <p class="muted">Your WPB account overview.</p>
     </div>
     <button class="ghost" id="logoutBtn">Sign out</button>
-  </div>
-
-  <div class="notice">
-    SIMULATED ACCOUNT — Balances and activity are fictional.
-    No funds are held or transferred.
   </div>
 
   <div class="balance-card">
     <div class="balance-top">
       <span>AVAILABLE BALANCE</span>
-      <span class="chip">WPB</span>
+      <span class="chip">WPB ACCOUNT</span>
     </div>
-
     <div class="balance" id="balance">$0.00</div>
-
     <div class="account-meta">
       <span id="holderName">Account Holder</span>
       <span>•••• <span id="last4">2048</span></span>
@@ -85,21 +69,17 @@
   <div class="content-grid">
 
     <section class="panel" id="transferPanel">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">PAYMENTS</p>
-          <h2>Make a transfer simulation</h2>
-        </div>
-      </div>
+      <p class="eyebrow">PAYMENTS</p>
+      <h2>Make a Transfer</h2>
 
       <form id="transferForm">
+
         <label>Recipient bank
-          <input id="bank" required placeholder="Bank name">
+          <input id="bank" required placeholder="Enter bank name">
         </label>
 
         <label>Account number
-          <input id="account" required inputmode="numeric"
-            maxlength="20" placeholder="Account number">
+          <input id="account" required inputmode="numeric" maxlength="20" placeholder="Account number">
         </label>
 
         <label>Account holder
@@ -107,65 +87,50 @@
         </label>
 
         <label>Amount (<span class="currency-label">USD</span>)
-          <input id="amount" required type="number"
-            min="0.01" step="0.01" placeholder="0.00">
+          <input id="amount" required type="number" min="0.01" step="0.01" placeholder="0.00">
         </label>
 
         <label>Payment note <span class="optional">Optional</span>
-          <input id="note" placeholder="What is this for?">
+          <input id="note" placeholder="Payment description">
         </label>
 
-        <div class="fee-box">
-          <span>Simulated fee</span>
-          <strong id="feeDisplay">$0.00</strong>
-          <small>Display value only. No payment is due.</small>
-        </div>
-
-        <button class="primary" type="submit">
-          Create transfer summary
-        </button>
+        <button class="primary" type="submit">Continue</button>
       </form>
     </section>
 
     <section class="panel hidden" id="receivePanel">
       <p class="eyebrow">RECEIVE</p>
-      <h2>Account details</h2>
-      <p class="muted">Fictional account details for this prototype.</p>
+      <h2>Account Details</h2>
 
       <div class="detail">
         <span>Bank</span>
         <b>Western Private Bank</b>
       </div>
-
       <div class="detail">
         <span>Account holder</span>
         <b id="receiveHolder">Account Holder</b>
       </div>
-
       <div class="detail">
-        <span>Account number</span>
+        <span>Test account number</span>
         <b>0000 0000 2048</b>
       </div>
 
-      <button class="secondary" id="copyDemo">
-        Copy account details
-      </button>
+      <button class="secondary" id="copyDemo">Copy account details</button>
     </section>
 
     <section class="panel" id="activityPanel">
       <p class="eyebrow">RECENT ACTIVITY</p>
-      <h2>Transaction history</h2>
+      <h2>Transaction History</h2>
       <div id="transactions" class="transactions">
-        <p class="muted">No activity yet.</p>
+        <p class="muted">No recent activity.</p>
       </div>
     </section>
 
   </div>
 
-  <div class="footer-note">
-    WPB is a fictional banking interface. Balances and transactions
-    are simulated. No real funds are held or transferred.
-  </div>
+  <p class="footer-note">
+    WPB is a fictional banking interface for demonstration and testing.
+  </p>
 
 </section>
 </main>
@@ -175,21 +140,28 @@
 
     <div class="receipt-top">
       <div class="logo-large">W<span>P</span>B</div>
-      <span class="demo-pill">SIMULATED RECEIPT</span>
+      <span class="demo-pill">WPB TEST RECORD</span>
     </div>
 
-    <h2>Transfer summary</h2>
-    <p class="muted">No funds have been transferred.</p>
+    <h2>Transfer Confirmation</h2>
 
-    <div class="receipt-status">SIMULATED — NOT SENT</div>
+    <p class="muted">Transaction details and status</p>
+
+    <div class="receipt-status">PENDING TEST TRANSACTION</div>
 
     <div id="receiptDetails"></div>
 
     <div class="fee-box">
-      <span>Simulated fee setting</span>
+      <span>Transaction fee</span>
       <strong id="receiptFee"></strong>
-      <small>No fee is due or payable.</small>
     </div>
+
+    <div class="fee-box">
+      <span>Total amount</span>
+      <strong id="receiptTotal"></strong>
+    </div>
+
+    <p class="small">Test transaction record — not proof of payment or a completed transfer.</p>
 
     <div class="receipt-actions">
       <button class="secondary" id="printBtn">Print receipt</button>
