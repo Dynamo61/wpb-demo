@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WPB | Private Banking Demo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="mark">WPB</span><span>WESTERN <b>PRIVATE BANK</b><small>INTERACTIVE DEMONSTRATION</small></span></a>
+  <span class="demo-pill">DEMONSTRATION ONLY</span>
+</header>
+<main>
+<section id="login" class="login-wrap">
+  <div class="login-card">
+    <div class="logo-large">W<span>P</span>B</div>
+    <p class="eyebrow">WELCOME TO WPB</p><h1>Private banking, reimagined.</h1>
+    <p class="muted">Sign in to explore the shared demonstration account.</p>
+    <label>Username<input id="username" autocomplete="username" placeholder="Enter any username"></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Enter any password"></label>
+    <button id="loginBtn" class="primary">Sign in to demo</button>
+    <p class="hint">Demo access: enter any username and password. No real account is accessed.</p>
+  </div>
+</section>
+<section id="app" class="hidden">
+  <div class="welcome-row"><div><p class="eyebrow">ACCOUNT OVERVIEW</p><h1>Good day, <span id="holderGreeting">Account Holder</span></h1><p class="muted">Here’s your shared WPB demo account at a glance.</p></div><button class="ghost" id="logoutBtn">Sign out</button></div>
+  <div class="notice">DEMO ACCOUNT — This balance and all activity below are fictional and have no cash value.</div>
+  <div class="balance-card">
+    <div class="balance-top"><span>DEMO AVAILABLE BALANCE</span><span class="chip">WPB • DEMO</span></div>
+    <div class="balance" id="balance">$0.00</div><div class="account-meta"><span id="holderName">Account Holder</span><span>•••• <span id="last4">2048</span></span></div>
+  </div>
+  <div class="quick-actions">
+    <button class="action" data-tab="transfer"><i>↗</i>Send</button><button class="action" data-tab="receive"><i>↙</i>Receive</button><button class="action" data-tab="activity"><i>↻</i>Activity</button>
+  </div>
+  <div class="content-grid">
+    <section class="panel" id="transferPanel"><div class="panel-head"><div><p class="eyebrow">PAYMENTS</p><h2>Make a demo transfer</h2></div></div>
+      <form id="transferForm">
+        <label>Recipient bank<input id="bank" required placeholder="Bank name"></label>
+        <label>Account number<input id="account" required inputmode="numeric" maxlength="20" placeholder="Account number"></label>
+        <label>Account holder<input id="recipient" required placeholder="Recipient name"></label>
+        <label>Amount (<span class="currency-label">USD</span>)<input id="amount" required type="number" min="0.01" step="0.01" placeholder="0.00"></label>
+        <label>Payment note <span class="optional">Optional</span><input id="note" placeholder="What is this for?"></label>
+        <div class="fee-box"><span>Configured demo fee</span><strong id="feeDisplay">$0.00</strong><small>This is a simulated display value only. It is not payable and no transfer is initiated.</small></div>
+        <button class="primary" type="submit">Create demo receipt</button>
+      </form>
+    </section>
+    <section class="panel hidden" id="receivePanel"><p class="eyebrow">RECEIVE</p><h2>Demo account details</h2><p class="muted">Use these fictional details only within this demonstration.</p><div class="detail"><span>Bank</span><b>Western Private Bank (WPB Demo)</b></div><div class="detail"><span>Account holder</span><b id="receiveHolder">Account Holder</b></div><div class="detail"><span>Demo account number</span><b>0000 0000 2048</b></div><button class="secondary" id="copyDemo">Copy demo details</button></section>
+    <section class="panel" id="activityPanel"><p class="eyebrow">RECENT ACTIVITY</p><h2>Transaction history</h2><div id="transactions" class="transactions"><p class="muted">No demo activity yet.</p></div></section>
+  </div>
+  <div class="footer-note">Western Private Bank (WPB) is a fictional demonstration interface. It is not a bank, does not hold deposits, and cannot send or receive money.</div>
+</section>
+</main>
+<div id="receiptModal" class="modal hidden"><div class="receipt">
+  <div class="receipt-top"><div class="logo-large">W<span>P</span>B</div><span class="demo-pill">DEMO RECEIPT</span></div>
+  <h2>Transfer instruction summary</h2><p class="muted">Not proof of payment. No funds have moved.</p>
+  <div class="receipt-status">SIMULATED — NOT SENT</div>
+  <div id="receiptDetails"></div>
+  <div class="fee-box"><span>Simulated fee setting</span><strong id="receiptFee"></strong><small>Displayed for demonstration only. No fee is due or payable.</small></div>
+  <div class="receipt-actions"><button class="secondary" id="printBtn">Print receipt</button><button class="primary" id="closeReceipt">Close</button></div>
+</div></div>
+<script src="app.js"></script>
+</body></html>
